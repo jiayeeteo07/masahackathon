@@ -5,128 +5,549 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>R-Emerge | MASA Hackathon 2027</title>
+
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+    :root {
+      --bg: #0b0818;
+      --purple: #9d7bff;
+      --light: #d7c9ff;
+      --white: #ffffff;
+      --muted: #aaa1c1;
+    }
+
     * {
-      box-sizing: border-box;
       margin: 0;
       padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
     }
 
     body {
-      font-family: Arial, sans-serif;
-      background: #100d24;
-      color: white;
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
     }
 
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Navigation */
+
     nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 24px 8%;
+      padding: 22px 8%;
+      background: rgba(11, 8, 24, 0.85);
+      backdrop-filter: blur(15px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
     }
 
-    nav a {
-      color: white;
-      text-decoration: none;
-      margin-left: 24px;
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      letter-spacing: 1px;
     }
+
+    .logo span {
+      color: var(--purple);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+      font-size: 13px;
+    }
+
+    .nav-links a:hover {
+      color: var(--purple);
+    }
+
+    .nav-button {
+      border: 1px solid var(--purple);
+      padding: 10px 18px;
+      border-radius: 30px;
+    }
+
+    /* Hero */
 
     .hero {
-      min-height: 80vh;
+      min-height: 100vh;
+      padding: 150px 20px 100px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       text-align: center;
-      padding: 40px 20px;
-      background: radial-gradient(
-        circle at center,
-        #5633a5,
-        #100d24 70%
-      );
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 45%, #39216e 0%, #17102d 38%, #0b0818 75%);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 550px;
+      height: 550px;
+      border: 1px solid rgba(180,145,255,0.18);
+      border-radius: 50%;
+      box-shadow:
+        0 0 80px rgba(157,123,255,0.12),
+        inset 0 0 80px rgba(157,123,255,0.08);
+      animation: pulse 5s infinite alternate;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 700px;
+      height: 700px;
+      border: 1px solid rgba(180,145,255,0.1);
+      border-radius: 50%;
+    }
+
+    @keyframes pulse {
+      from { transform: scale(0.95); opacity: 0.5; }
+      to { transform: scale(1.08); opacity: 1; }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      color: var(--light);
+      font-size: 12px;
+      letter-spacing: 4px;
+      font-weight: 600;
+      text-transform: uppercase;
     }
 
     .hero h1 {
-      font-size: clamp(56px, 12vw, 110px);
-      letter-spacing: 8px;
-      margin: 20px 0;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(65px, 13vw, 145px);
+      line-height: 1;
+      margin: 25px 0;
+      letter-spacing: -5px;
+      background: linear-gradient(120deg, #fff, #c7aaff, #8860ff);
+      -webkit-background-clip: text;
+      color: transparent;
     }
 
-    .hero p {
-      color: #d8cafa;
-      font-size: 18px;
-      line-height: 1.8;
-    }
-
-    .button {
-      display: inline-block;
-      margin-top: 30px;
-      padding: 15px 30px;
-      background: #a78bfa;
-      color: #100d24;
-      text-decoration: none;
-      border-radius: 30px;
-      font-weight: bold;
-    }
-
-    section {
-      padding: 80px 10%;
-      text-align: center;
-    }
-
-    section h2 {
-      font-size: 36px;
+    .hero h2 {
+      font-size: 19px;
+      letter-spacing: 6px;
+      font-weight: 500;
       margin-bottom: 20px;
     }
 
-    section p {
-      color: #c9c2dd;
+    .hero-description {
+      max-width: 550px;
+      margin: auto;
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
+    .hero-buttons {
+      margin-top: 35px;
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .button {
+      padding: 14px 28px;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 13px;
+      transition: 0.3s;
+      display: inline-block;
+    }
+
+    .primary {
+      background: var(--purple);
+      color: #100923;
+    }
+
+    .primary:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 30px rgba(157,123,255,0.35);
+    }
+
+    .secondary {
+      border: 1px solid rgba(255,255,255,0.35);
+    }
+
+    .secondary:hover {
+      background: rgba(255,255,255,0.1);
+    }
+
+    /* Sections */
+
+    section {
+      padding: 100px 10%;
+      scroll-margin-top: 80px;
+    }
+
+    .section-label {
+      color: var(--purple);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+    }
+
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(32px, 5vw, 48px);
+      margin-bottom: 25px;
+    }
+
+    .section-description {
+      color: var(--muted);
+      line-height: 1.9;
+      max-width: 700px;
+      font-size: 15px;
+    }
+
+    /* About */
+
+    .about {
+      background: #100c20;
+      text-align: center;
+    }
+
+    .about .section-description {
+      margin: auto;
+    }
+
+    .about-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 55px;
+    }
+
+    .card {
+      padding: 35px 25px;
+      border: 1px solid rgba(180,145,255,0.18);
+      border-radius: 16px;
+      background: linear-gradient(145deg, #1d1535, #110d21);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-7px);
+      border-color: var(--purple);
+    }
+
+    .card-icon {
+      font-size: 30px;
+      margin-bottom: 20px;
+    }
+
+    .card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      font-size: 13px;
+      color: var(--muted);
       line-height: 1.8;
     }
 
-    footer {
-      padding: 30px;
+    /* Theme */
+
+    .theme {
       text-align: center;
-      color: #aaa;
-      border-top: 1px solid #33294d;
+      background:
+        radial-gradient(ellipse at center, #2b1a50, #0b0818 75%);
+    }
+
+    .theme .section-description {
+      margin: auto;
+    }
+
+    .theme-word {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(50px, 10vw, 100px);
+      font-weight: 700;
+      margin: 30px 0;
+      color: var(--light);
+      text-shadow: 0 0 40px rgba(157,123,255,0.5);
+    }
+
+    /* Timeline */
+
+    .timeline {
+      background: #100c20;
+      text-align: center;
+    }
+
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 50px;
+    }
+
+    .timeline-item {
+      padding: 30px;
+      border-left: 2px solid var(--purple);
+      background: #1a1430;
+      text-align: left;
+      border-radius: 0 12px 12px 0;
+    }
+
+    .timeline-item h3 {
+      margin-bottom: 12px;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .timeline-item p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    /* Join */
+
+    .join {
+      text-align: center;
+      background: linear-gradient(120deg, #302052, #160f2b);
+    }
+
+    .join .section-description {
+      margin: auto;
+    }
+
+    .join .button {
+      margin-top: 30px;
+    }
+
+    /* Footer */
+
+    footer {
+      padding: 35px 8%;
+      text-align: center;
+      background: #080612;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    footer p {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 2;
+    }
+
+    /* Reveal animation */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mobile */
+
+    @media (max-width: 768px) {
+      nav {
+        padding: 18px 5%;
+      }
+
+      .nav-links {
+        gap: 12px;
+        font-size: 11px;
+      }
+
+      .nav-button {
+        display: none;
+      }
+
+      .hero h1 {
+        letter-spacing: -2px;
+      }
+
+      .about-cards,
+      .timeline-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 75px 7%;
+      }
     }
   </style>
 </head>
 
 <body>
+
   <nav>
-    <strong>MASA HACKATHON 2027</strong>
-    <div>
+    <div class="logo">MASA <span>HACKATHON 2027</span></div>
+
+    <div class="nav-links">
       <a href="#about">About</a>
-      <a href="#event">Event</a>
+      <a href="#theme">Theme</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#join" class="nav-button">Join Us</a>
     </div>
   </nav>
 
   <header class="hero">
-    <p> MALAYSIAN ACTUARIAL STUDENT ASSOCIATION </p>
-    <h1>R-EMERGE</h1>
-    <p>MASA HACKATHON 2027</p>
-    <p>Are you ready to shape what's next?</p>
-    <a href="#event" class="button">Explore the Event</a>
+    <div class="hero-content">
+      <p class="eyebrow">Malaysian Actuarial Student Association Presents</p>
+
+      <h1>R-EMERGE</h1>
+
+      <h2>MASA HACKATHON 2027</h2>
+
+      <p class="hero-description">
+        Think beyond boundaries. Challenge possibilities.
+        Be part of a new wave of innovation.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#about" class="button primary">Discover More</a>
+        <a href="#join" class="button secondary">Get Involved</a>
+      </div>
+    </div>
   </header>
 
-  <section id="about">
-    <h2>About R-Emerge</h2>
-    <p>
-      A new opportunity to challenge ideas, explore possibilities
-      and create innovative solutions.
-      Join us at MASA Hackathon 2027!
-    </p>
+  <section class="about" id="about">
+    <div class="reveal">
+      <p class="section-label">01 / About the Event</p>
+      <h2 class="section-title">Ideas Into Impact</h2>
+
+      <p class="section-description">
+        MASA Hackathon 2027 is a case competition that brings
+        together innovative minds to tackle challenges,
+        exchange ideas and develop creative solutions.
+        Step forward, collaborate and turn your ideas into impact.
+      </p>
+    </div>
+
+    <div class="about-cards">
+      <div class="card reveal">
+        <div class="card-icon">✦</div>
+        <h3>Innovate</h3>
+        <p>Explore fresh perspectives and develop creative solutions.</p>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-icon">◈</div>
+        <h3>Collaborate</h3>
+        <p>Connect with like-minded individuals and exchange ideas.</p>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-icon">✧</div>
+        <h3>Transform</h3>
+        <p>Challenge yourself and turn possibilities into meaningful impact.</p>
+      </div>
+    </div>
   </section>
 
-  <section id="event">
-    <h2>Be Part of the Experience</h2>
-    <p>More details about the event are coming soon.</p>
-    <a href="#" class="button">Registration Coming Soon</a>
+  <section class="theme" id="theme">
+    <div class="reveal">
+      <p class="section-label">02 / The Theme</p>
+      <h2 class="section-title">A New Chapter Begins</h2>
+
+      <div class="theme-word">R-EMERGE</div>
+
+      <p class="section-description">
+        A call to rise, reinvent and reimagine.
+        R-Emerge represents the power to embrace change,
+        unlock new opportunities and shape what comes next.
+      </p>
+    </div>
+  </section>
+
+  <section class="timeline" id="timeline">
+    <div class="reveal">
+      <p class="section-label">03 / Important Dates</p>
+      <h2 class="section-title">The Journey Ahead</h2>
+
+      <p class="section-description" style="margin:auto">
+        Stay tuned for important announcements and upcoming milestones.
+      </p>
+    </div>
+
+    <div class="timeline-grid">
+      <div class="timeline-item reveal">
+        <h3>Registration</h3>
+        <p>Registration details will be announced soon.</p>
+      </div>
+
+      <div class="timeline-item reveal">
+        <h3>Competition</h3>
+        <p>More information about the competition is coming soon.</p>
+      </div>
+
+      <div class="timeline-item reveal">
+        <h3>Grand Final</h3>
+        <p>Stay tuned for the grand final details.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="join" id="join">
+    <div class="reveal">
+      <p class="section-label">04 / Be Part of It</p>
+      <h2 class="section-title">Ready to R-Emerge?</h2>
+
+      <p class="section-description">
+        Your next opportunity starts here.
+        Stay connected with MASA Hackathon 2027
+        and be the first to know when registration opens.
+      </p>
+
+      <a href="#" class="button primary">
+        Registration Coming Soon
+      </a>
+    </div>
   </section>
 
   <footer>
-    © 2027 MASA Hackathon | R-Emerge
+    <p><strong>MASA HACKATHON 2027 | R-EMERGE</strong></p>
+    <p>Organised by Malaysian Actuarial Student Association</p>
+    <p>© 2027 MASA. All Rights Reserved.</p>
   </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal').forEach(element => {
+      observer.observe(element);
+    });
+  </script>
+
 </body>
 </html>
+
