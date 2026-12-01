@@ -155,66 +155,158 @@ nav {
 
 /* Floating glass shapes */
 
+
+/* 3D Floating Glass Fragments */
+
 .floating-shape {
   position: absolute;
   z-index: 1;
   pointer-events: none;
-  border: 1px solid rgba(255,255,255,0.25);
+  overflow: hidden;
+
   background: linear-gradient(
     135deg,
-    rgba(149,115,146,0.35),
-    rgba(62,18,77,0.08),
-    rgba(254,102,35,0.12)
+    rgba(255,255,255,0.28),
+    rgba(149,115,146,0.16) 35%,
+    rgba(62,18,77,0.48) 70%,
+    rgba(254,102,35,0.22)
   );
+
+  border: 1px solid rgba(255,255,255,0.35);
+
   backdrop-filter: blur(3px);
-  box-shadow: 0 0 35px rgba(149,115,146,0.15);
+
+  box-shadow:
+    inset 2px 2px 15px rgba(255,255,255,0.2),
+    inset -3px -3px 15px rgba(254,102,35,0.12),
+    0 15px 40px rgba(0,0,0,0.3);
+
+  clip-path: polygon(
+    12% 0%,
+    78% 8%,
+    100% 42%,
+    78% 100%,
+    22% 84%,
+    0% 35%
+  );
+}
+
+.floating-shape::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    120deg,
+    transparent 25%,
+    rgba(255,255,255,0.35) 48%,
+    transparent 65%
+  );
+
+  transform: translateX(-100%);
+  animation: glassShine 7s ease-in-out infinite;
 }
 
 .shape-one {
-  width: 130px;
-  height: 190px;
-  top: 25%;
+  width: 155px;
+  height: 205px;
+  top: 22%;
   left: 12%;
-  transform: rotate(35deg) skewY(-10deg);
-  animation: floatOne 7s ease-in-out infinite;
+  transform: rotate(28deg);
+
+  animation: glassFloatOne 8s ease-in-out infinite;
 }
 
 .shape-two {
-  width: 100px;
-  height: 150px;
+  width: 125px;
+  height: 170px;
   bottom: 18%;
-  right: 14%;
-  border-color: rgba(254,102,35,0.5);
-  transform: rotate(-30deg);
-  animation: floatTwo 8s ease-in-out infinite;
+  right: 13%;
+
+  clip-path: polygon(
+    25% 0%,
+    100% 20%,
+    85% 75%,
+    45% 100%,
+    0% 60%
+  );
+
+  animation: glassFloatTwo 9s ease-in-out infinite;
 }
 
 .shape-three {
-  width: 65px;
-  height: 100px;
-  top: 20%;
-  right: 22%;
-  transform: rotate(45deg);
-  animation: floatOne 6s ease-in-out infinite reverse;
+  width: 85px;
+  height: 125px;
+  top: 18%;
+  right: 24%;
+
+  clip-path: polygon(
+    0% 20%,
+    65% 0%,
+    100% 55%,
+    55% 100%,
+    15% 75%
+  );
+
+  animation: glassFloatThree 7s ease-in-out infinite;
 }
 
-@keyframes floatOne {
+@keyframes glassFloatOne {
   0%, 100% {
-    translate: 0 0;
+    transform: translateY(0) rotate(28deg);
   }
   50% {
-    translate: 0 -25px;
+    transform: translateY(-25px) rotate(38deg);
   }
 }
 
-@keyframes floatTwo {
+@keyframes glassFloatTwo {
   0%, 100% {
-    translate: 0 0;
+    transform: translateY(0) rotate(-25deg);
   }
   50% {
-    translate: 0 30px;
+    transform: translateY(22px) rotate(-12deg);
   }
 }
+
+@keyframes glassFloatThree {
+  0%, 100% {
+    transform: translateY(0) rotate(35deg);
+  }
+  50% {
+    transform: translateY(-18px) rotate(50deg);
+  }
+}
+
+@keyframes glassShine {
+  0%, 20% {
+    transform: translateX(-100%);
+  }
+  60%, 100% {
+    transform: translateX(100%);
+  }
+}
+
+@media (max-width: 768px) {
+  .shape-one {
+    width: 80px;
+    height: 115px;
+    left: 2%;
+  }
+
+  .shape-two {
+    width: 70px;
+    height: 100px;
+    right: 2%;
+  }
+
+  .shape-three {
+    width: 50px;
+    height: 75px;
+    right: 12%;
+  }
+}
+
 
 /* Keep hero content above decorative shapes */
 
@@ -627,20 +719,107 @@ section::after {
       line-height: 1.7;
     }
 
-    /* Join */
+    
+/* Ready to R-Emerge section */
 
-    .join {
-      text-align: center;
-      background: linear-gradient(120deg, #302052, #160f2b);
-    }
+.join {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  text-align: center;
 
-    .join .section-description {
-      margin: auto;
-    }
+  background:
+    radial-gradient(
+      ellipse at 15% 25%,
+      rgba(254,102,35,0.30),
+      transparent 42%
+    ),
+    radial-gradient(
+      ellipse at 85% 80%,
+      rgba(102,56,126,0.65),
+      transparent 48%
+    ),
+    linear-gradient(
+      125deg,
+      #000000 0%,
+      #3e124d 48%,
+      #66387e 75%,
+      #1b0b21 100%
+    ) !important;
+}
 
-    .join .button {
-      margin-top: 30px;
-    }
+/* Warm glowing atmosphere */
+
+.join::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+
+  width: 550px;
+  height: 550px;
+  top: -180px;
+  left: -120px;
+
+  background: radial-gradient(
+    circle,
+    rgba(254,102,35,0.24),
+    rgba(230,138,72,0.12) 40%,
+    transparent 72%
+  );
+
+  filter: blur(45px);
+  animation: joinGlow 10s ease-in-out infinite alternate;
+}
+
+.join::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+
+  width: 550px;
+  height: 550px;
+  bottom: -230px;
+  right: -130px;
+
+  background: radial-gradient(
+    circle,
+    rgba(149,115,146,0.35),
+    rgba(62,18,77,0.18) 45%,
+    transparent 72%
+  );
+
+  filter: blur(45px);
+  animation: joinGlow 12s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes joinGlow {
+  from {
+    transform: translate(0, 0) scale(0.9);
+  }
+
+  to {
+    transform: translate(45px, -35px) scale(1.15);
+  }
+}
+
+/* Ensure content stays above background effects */
+
+.join > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Heading and description */
+
+.join .section-title {
+  color: #ffffff;
+  text-shadow: 0 0 25px rgba(149,115,146,0.3);
+}
+
+.join p {
+  color: #eee4f0;
+}
+
 
     /* Footer */
 
@@ -824,6 +1003,81 @@ body {
       text-decoration: none;
       color: inherit;
     }
+
+    
+/* Dramatic R-Emerge Title Animation */
+
+.hero h1 {
+  color: #ffffff;
+
+  text-shadow:
+    0 5px 20px rgba(149,115,146,0.35),
+    0 0 45px rgba(254,102,35,0.18);
+
+  animation: titleDropFloat 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes titleDropFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(-65px) scale(0.94);
+  }
+
+  12% {
+    opacity: 1;
+    transform: translateY(8px) scale(1.02);
+  }
+
+  20% {
+    transform: translateY(-5px) scale(1);
+  }
+
+  30% {
+    transform: translateY(0) scale(1);
+  }
+
+  45% {
+    transform: translateY(-8px) scale(1);
+  }
+
+  60%, 100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Keep title above decorative glass */
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+}
+
+    
+/* Accessibility and mobile animation settings */
+
+@media (max-width: 768px) {
+  .hero h1 {
+    letter-spacing: -2px;
+  }
+
+  .join::before,
+  .join::after {
+    width: 300px;
+    height: 300px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-shape,
+  .floating-shape::after,
+  .hero h1,
+  .join::before,
+  .join::after {
+    animation: none !important;
+  }
+}
+
   </style>
 </head>
 
