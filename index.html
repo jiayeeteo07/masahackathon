@@ -9,13 +9,17 @@
   <style>
     @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
-    :root {
-      --bg: #0b0818;
-      --purple: #9d7bff;
-      --light: #d7c9ff;
-      --white: #ffffff;
-      --muted: #aaa1c1;
-    }
+:root {
+  --bg: #000000;
+  --purple: #3e124d;
+  --purple-light: #66387e;
+  --mauve: #957392;
+  --orange: #fe6623;
+  --orange-light: #e68a48;
+  --light: #ffffff;
+  --white: #ffffff;
+  --muted: #c5b5c8;
+}
 
     * {
       margin: 0;
@@ -92,7 +96,12 @@
       position: relative;
       overflow: hidden;
       background:
-        radial-gradient(ellipse at 50% 45%, #39216e 0%, #17102d 38%, #0b0818 75%);
+  radial-gradient(
+    ellipse at 50% 45%,
+    #66387e 0%,
+    #3e124d 40%,
+    #000000 85%
+  );
     }
 
     .hero::before {
@@ -179,14 +188,14 @@
     }
 
     .primary {
-      background: var(--purple);
-      color: #100923;
-    }
+  background: #fe6623;
+  color: #ffffff;
+}
 
-    .primary:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 10px 30px rgba(157,123,255,0.35);
-    }
+.primary:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(254,102,35,0.35);
+}
 
     .secondary {
       border: 1px solid rgba(255,255,255,0.35);
@@ -277,7 +286,12 @@
     .theme {
       text-align: center;
       background:
-        radial-gradient(ellipse at center, #2b1a50, #0b0818 75%);
+  radial-gradient(
+    ellipse at center,
+    #66387e,
+    #3e124d 45%,
+    #000000 85%
+  );
     }
 
     .theme .section-description {
