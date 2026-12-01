@@ -651,6 +651,110 @@
       line-height: 1.9;
     }
 
+    
+/* =========================
+   PREVIOUS EDITION SECTION
+========================= */
+
+.previous {
+  background:
+    radial-gradient(
+      ellipse at 15% 20%,
+      rgba(254,102,35,0.13),
+      transparent 45%
+    ),
+    linear-gradient(
+      135deg,
+      #000000,
+      #1b0b21 55%,
+      #3e124d
+    );
+
+  text-align: center;
+}
+
+.previous .section-description {
+  margin: auto;
+}
+
+.previous-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  margin-top: 60px;
+}
+
+.previous-card {
+  padding: 40px 25px;
+
+  border: 1px solid rgba(149,115,146,0.35);
+  border-radius: 18px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(102,56,126,0.45),
+    rgba(27,11,33,0.85)
+  );
+
+  transition: 0.4s ease;
+}
+
+.previous-card:hover {
+  transform: translateY(-10px);
+  border-color: #fe6623;
+
+  box-shadow:
+    0 15px 40px rgba(254,102,35,0.12);
+}
+
+.previous-number {
+  display: block;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 55px;
+  font-weight: 700;
+
+  background: linear-gradient(
+    120deg,
+    #ffffff,
+    #957392,
+    #fe6623
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  margin-bottom: 20px;
+}
+
+.previous-card h3 {
+  color: #ffffff;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 19px;
+  margin-bottom: 15px;
+}
+
+.previous-card p {
+  color: #c5b5c8;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.previous-footer {
+  color: #e68a48;
+  font-size: 14px;
+  letter-spacing: 1px;
+  margin-top: 50px;
+}
+
+/* Previous edition mobile layout */
+
+@media (max-width: 768px) {
+  .previous-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
     /* =========================
        THEME SECTION
     ========================= */
@@ -1009,11 +1113,12 @@
     </div>
 
     <div class="nav-links">
-      <a href="#about">About</a>
-      <a href="#theme">Theme</a>
-      <a href="#timeline">Timeline</a>
-      <a href="#join" class="nav-button">Join Us</a>
-    </div>
+  <a href="#about">About</a>
+  <a href="#previous">Highlights</a>
+  <a href="#theme">Theme</a>
+  <a href="#timeline">Timeline</a>
+  <a href="#join" class="nav-button">Join Us</a>
+</div>
   </nav>
 
   <!-- HERO SECTION -->
@@ -1097,6 +1202,61 @@
     </div>
 
   </section>
+  
+  <!-- PREVIOUS EDITION SECTION -->
+
+  <section class="previous" id="previous">
+
+    <div class="reveal">
+
+      <p class="section-label">02 / Looking Back</p>
+
+      <h2 class="section-title">The Legacy Continues</h2>
+
+      <p class="section-description">
+        Before R-Emerge 2027, let's take a look back at
+        the ideas, innovation and achievements from
+        MASA Hackathon 2026.
+      </p>
+
+    </div>
+
+    <div class="previous-grid">
+
+      <div class="previous-card reveal">
+        <span class="previous-number">63</span>
+        <h3>Preliminary Submissions</h3>
+        <p>
+          A showcase of innovative ideas and creative
+          solutions from aspiring participants.
+        </p>
+      </div>
+
+      <div class="previous-card reveal">
+        <span class="previous-number">01</span>
+        <h3>Champion Team</h3>
+        <p>
+          Congratulations to Team Onzlah,
+          the champion of MASA Hackathon 2026.
+        </p>
+      </div>
+
+      <div class="previous-card reveal">
+        <span class="previous-number">∞</span>
+        <h3>Ideas & Connections</h3>
+        <p>
+          The Grand Final brought together finalist
+          presentations, judges and an industry panel.
+        </p>
+      </div>
+
+    </div>
+
+    <p class="previous-footer">
+      A new chapter. A new challenge. A new opportunity to emerge.
+    </p>
+
+  </section>
 
   <!-- THEME SECTION -->
 
@@ -1104,7 +1264,7 @@
 
     <div class="reveal">
 
-      <p class="section-label">02 / The Theme</p>
+      <p class="section-label">03 / The Theme</p>
 
       <h2 class="section-title">A New Chapter Begins</h2>
 
@@ -1126,7 +1286,7 @@
 
     <div class="reveal">
 
-      <p class="section-label">03 / Important Dates</p>
+      <p class="section-label">04 / Important Dates</p>
 
       <h2 class="section-title">The Journey Ahead</h2>
 
@@ -1163,7 +1323,7 @@
 
     <div class="reveal">
 
-      <p class="section-label">04 / Be Part of It</p>
+      <p class="section-label">05 / Be Part of It</p>
 
       <h2 class="section-title">Ready to R-Emerge?</h2>
 
