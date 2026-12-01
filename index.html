@@ -126,6 +126,98 @@
       border-radius: 50%;
     }
 
+/* Floating glass shapes */
+
+.floating-shape {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  border: 1px solid rgba(255,255,255,0.25);
+  background: linear-gradient(
+    135deg,
+    rgba(149,115,146,0.35),
+    rgba(62,18,77,0.08),
+    rgba(254,102,35,0.12)
+  );
+  backdrop-filter: blur(3px);
+  box-shadow: 0 0 35px rgba(149,115,146,0.15);
+}
+
+.shape-one {
+  width: 130px;
+  height: 190px;
+  top: 25%;
+  left: 12%;
+  transform: rotate(35deg) skewY(-10deg);
+  animation: floatOne 7s ease-in-out infinite;
+}
+
+.shape-two {
+  width: 100px;
+  height: 150px;
+  bottom: 18%;
+  right: 14%;
+  border-color: rgba(254,102,35,0.5);
+  transform: rotate(-30deg);
+  animation: floatTwo 8s ease-in-out infinite;
+}
+
+.shape-three {
+  width: 65px;
+  height: 100px;
+  top: 20%;
+  right: 22%;
+  transform: rotate(45deg);
+  animation: floatOne 6s ease-in-out infinite reverse;
+}
+
+@keyframes floatOne {
+  0%, 100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -25px;
+  }
+}
+
+@keyframes floatTwo {
+  0%, 100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 30px;
+  }
+}
+
+/* Keep hero content above decorative shapes */
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+/* Mobile adjustment */
+
+@media (max-width: 768px) {
+  .shape-one {
+    left: -25px;
+    width: 75px;
+    height: 120px;
+  }
+
+  .shape-two {
+    right: -15px;
+    width: 65px;
+    height: 100px;
+  }
+
+  .shape-three {
+    right: 8%;
+    width: 45px;
+    height: 70px;
+  }
+}
+
     @keyframes pulse {
       from { transform: scale(0.95); opacity: 0.5; }
       to { transform: scale(1.08); opacity: 1; }
@@ -144,16 +236,28 @@
       text-transform: uppercase;
     }
 
-    .hero h1 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(65px, 13vw, 145px);
-      line-height: 1;
-      margin: 25px 0;
-      letter-spacing: -5px;
-      background: linear-gradient(120deg, #fff, #c7aaff, #8860ff);
-      -webkit-background-clip: text;
-      color: transparent;
-    }
+    
+.hero h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(65px, 13vw, 145px);
+  line-height: 1;
+  margin: 25px 0;
+  letter-spacing: -5px;
+
+  background: linear-gradient(
+    120deg,
+    #ffffff 10%,
+    #957392 45%,
+    #fe6623 90%
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  filter: drop-shadow(0 0 25px rgba(254,102,35,0.15));
+}
+
 
     .hero h2 {
       font-size: 19px;
@@ -429,7 +533,12 @@
   </nav>
 
   <header class="hero">
-    <div class="hero-content">
+
+  <div class="floating-shape shape-one"></div>
+  <div class="floating-shape shape-two"></div>
+  <div class="floating-shape shape-three"></div>
+
+  <div class="hero-content">
       <p class="eyebrow">Malaysian Actuarial Student Association Presents</p>
 
       <h1>R-EMERGE</h1>
