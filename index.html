@@ -337,79 +337,126 @@
       max-width: 700px;
       font-size: 15px;
     }
+    
+/* About Section */
 
-    /* About */
+.about {
+  background: #000000;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
 
-    .about {
-      background: #100c20;
-      text-align: center;
-    }
+.about .section-description {
+  margin: auto;
+}
 
-    .about .section-description {
-      margin: auto;
-    }
+.about-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  margin-top: 65px;
+}
 
-    .about-cards {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      margin-top: 55px;
-    }
+.card {
+  position: relative;
+  padding: 45px 28px;
+  text-align: left;
+  border: 1px solid rgba(149,115,146,0.3);
+  border-radius: 18px;
+  background: linear-gradient(
+    145deg,
+    #3e124d,
+    #160b20
+  );
+  transition: all 0.4s ease;
+  overflow: hidden;
+}
 
-    .card {
-      padding: 35px 25px;
-      border: 1px solid rgba(180,145,255,0.18);
-      border-radius: 16px;
-      background: linear-gradient(145deg, #1d1535, #110d21);
-      transition: 0.3s;
-    }
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: #fe6623;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: 0.4s;
+}
 
-    .card:hover {
-      transform: translateY(-7px);
-      border-color: var(--purple);
-    }
+.card:hover {
+  transform: translateY(-10px);
+  border-color: #fe6623;
+  box-shadow: 0 15px 40px rgba(254,102,35,0.12);
+}
 
-    .card-icon {
-      font-size: 30px;
-      margin-bottom: 20px;
-    }
+.card:hover::before {
+  transform: scaleX(1);
+}
 
-    .card h3 {
-      font-family: 'Space Grotesk', sans-serif;
-      margin-bottom: 12px;
-    }
+.card-icon {
+  font-size: 38px;
+  color: #fe6623;
+  margin-bottom: 28px;
+}
 
-    .card p {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.8;
-    }
+.card h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 22px;
+  margin-bottom: 15px;
+}
 
-    /* Theme */
+.card p {
+  font-size: 14px;
+  color: #c5b5c8;
+  line-height: 1.9;
+}
 
-    .theme {
-      text-align: center;
-      background:
-  radial-gradient(
+
+    
+/* Theme Section */
+
+.theme {
+  text-align: center;
+  background: radial-gradient(
     ellipse at center,
-    #66387e,
-    #3e124d 45%,
+    #66387e 0%,
+    #3e124d 40%,
     #000000 85%
   );
-    }
+  position: relative;
+  overflow: hidden;
+}
 
-    .theme .section-description {
-      margin: auto;
-    }
+.theme .section-description {
+  margin: auto;
+  max-width: 650px;
+}
 
-    .theme-word {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(50px, 10vw, 100px);
-      font-weight: 700;
-      margin: 30px 0;
-      color: var(--light);
-      text-shadow: 0 0 40px rgba(157,123,255,0.5);
-    }
+.theme-word {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(55px, 11vw, 115px);
+  font-weight: 700;
+  letter-spacing: -4px;
+  margin: 40px 0;
+
+  background: linear-gradient(
+    120deg,
+    #ffffff,
+    #957392,
+    #fe6623
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  filter: drop-shadow(
+    0 0 25px rgba(254,102,35,0.2)
+  );
+}
 
     /* Timeline */
 
