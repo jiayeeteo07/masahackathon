@@ -96,12 +96,43 @@ nav {
       overflow: hidden;
       background:
   radial-gradient(
-    ellipse at 50% 45%,
-    #66387e 0%,
-    #3e124d 40%,
-    #000000 85%
+    ellipse at 15% 80%,
+    rgba(254, 102, 35, 0.22),
+    transparent 38%
+  ),
+  radial-gradient(
+    ellipse at 85% 15%,
+    rgba(102, 56, 126, 0.35),
+    transparent 42%
+  ),
+  radial-gradient(
+    ellipse at 50% 50%,
+    rgba(62, 18, 77, 0.65),
+    transparent 75%
+  ),
+  linear-gradient(
+    135deg,
+    #000000 0%,
+    #1b0b20 45%,
+    #3e124d 100%
   );
     }
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  top: 20%;
+  left: -180px;
+  background: radial-gradient(
+    circle,
+    rgba(254, 102, 35, 0.18),
+    transparent 70%
+  );
+  filter: blur(30px);
+  pointer-events: none;
+}
 
     .hero::before {
       content: "";
