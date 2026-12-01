@@ -8,6 +8,68 @@
 
   <style>
     @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+    
+/* Improved text contrast */
+
+body {
+  color: #ffffff;
+}
+
+.section-title,
+.card h3,
+.timeline-item h3 {
+  color: #ffffff;
+}
+
+.section-label {
+  color: #fe6623;
+  font-weight: 700;
+  letter-spacing: 4px;
+}
+
+.section-description,
+.card p,
+.timeline-item p,
+.hero-description {
+  color: #e3d9e7;
+}
+
+.logo {
+  color: #ffffff;
+}
+
+.logo span {
+  color: #fe6623;
+}
+
+.hero h2 {
+  color: #ffffff;
+}
+
+.eyebrow {
+  color: #e68a48;
+}
+
+/* Better card contrast */
+
+.card {
+  background: linear-gradient(
+    145deg,
+    #66387e,
+    #3e124d 65%,
+    #1b0b21
+  );
+  border-color: rgba(149,115,146,0.45);
+}
+
+.timeline-item {
+  background: linear-gradient(
+    120deg,
+    #3e124d,
+    #21102b
+  );
+  border-left: 3px solid #fe6623;
+}
 
 :root {
   --bg: #000000;
@@ -42,46 +104,53 @@
 
     /* Navigation */
 
-    nav {
-      position: fixed;
-      top: 0;
-      width: 100%;
-      z-index: 100;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 22px 8%;
-      background: rgba(11, 8, 24, 0.85);
-      backdrop-filter: blur(15px);
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-    }
+   
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
 
-    .logo {
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 700;
-      letter-spacing: 1px;
-    }
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 
-    .logo span {
-      color: var(--purple);
-    }
+  padding: 22px 8%;
 
-    .nav-links {
-      display: flex;
-      gap: 30px;
-      align-items: center;
-      font-size: 13px;
-    }
+  background: linear-gradient(
+    105deg,
+    rgba(0,0,0,0.97),
+    rgba(62,18,77,0.96) 65%,
+    rgba(102,56,126,0.94)
+  );
 
-    .nav-links a:hover {
-      color: var(--purple);
-    }
+  backdrop-filter: blur(18px);
 
-    .nav-button {
-      border: 1px solid var(--purple);
-      padding: 10px 18px;
-      border-radius: 30px;
-    }
+  border-bottom: 1px solid rgba(254,102,35,0.35);
+
+  box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+}
+
+.nav-links a {
+  color: #ffffff;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #fe6623;
+}
+
+.nav-button {
+  border: 1px solid #fe6623;
+  padding: 10px 18px;
+  border-radius: 30px;
+  transition: 0.3s ease;
+}
+
+.nav-button:hover {
+  background: #fe6623;
+  color: #ffffff !important;
+}
 
     /* Hero */
 
@@ -125,6 +194,34 @@
       border: 1px solid rgba(180,145,255,0.1);
       border-radius: 50%;
     }
+
+    
+.hero-logo {
+  display: block;
+  width: clamp(220px, 32vw, 380px);
+  height: auto;
+  margin: 25px auto;
+  border-radius: 20px;
+  box-shadow:
+    0 15px 60px rgba(62,18,77,0.45),
+    0 0 35px rgba(254,102,35,0.12);
+  animation: logoFloat 5s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-logo {
+    width: min(75vw, 300px);
+  }
+}
 
 /* Floating glass shapes */
 
@@ -337,6 +434,115 @@
       max-width: 700px;
       font-size: 15px;
     }
+
+    
+/* Animated backgrounds for all content sections */
+
+section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+section::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+
+  width: 550px;
+  height: 550px;
+
+  top: -180px;
+  left: -150px;
+
+  background: radial-gradient(
+    circle,
+    rgba(149,115,146,0.25),
+    rgba(62,18,77,0.12) 45%,
+    transparent 70%
+  );
+
+  filter: blur(35px);
+
+  animation: backgroundDrift 12s ease-in-out infinite alternate;
+}
+
+section::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+
+  width: 500px;
+  height: 500px;
+
+  bottom: -200px;
+  right: -150px;
+
+  background: radial-gradient(
+    circle,
+    rgba(254,102,35,0.16),
+    rgba(102,56,126,0.12) 45%,
+    transparent 70%
+  );
+
+  filter: blur(40px);
+
+  animation: backgroundDrift 15s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes backgroundDrift {
+  0% {
+    transform: translate(0, 0) scale(0.9);
+  }
+
+  50% {
+    transform: translate(80px, 40px) scale(1.1);
+  }
+
+  100% {
+    transform: translate(30px, 100px) scale(0.95);
+  }
+}
+
+/* Section gradient backgrounds */
+
+.about {
+  background: linear-gradient(
+    125deg,
+    #000000,
+    #1b0b21,
+    #3e124d
+  );
+}
+
+.theme {
+  background: linear-gradient(
+    135deg,
+    #000000,
+    #3e124d,
+    #66387e,
+    #1b0b21
+  );
+}
+
+.timeline {
+  background: linear-gradient(
+    120deg,
+    #1b0b21,
+    #3e124d,
+    #000000
+  );
+}
+
+.join {
+  background: linear-gradient(
+    120deg,
+    #3e124d,
+    #66387e,
+    #fe6623
+  );
+}
+
     
 /* About Section */
 
@@ -521,18 +727,50 @@
       line-height: 2;
     }
 
-    /* Reveal animation */
+    
+/* Scroll reveal animations */
 
-    .reveal {
-      opacity: 0;
-      transform: translateY(25px);
-      transition: 0.8s ease;
-    }
+.reveal {
+  opacity: 0;
+  transform: translateY(45px) scale(0.98);
 
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  will-change: transform, opacity;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Staggered card animations */
+
+.about-cards .card:nth-child(1) {
+  transition-delay: 0.1s;
+}
+
+.about-cards .card:nth-child(2) {
+  transition-delay: 0.25s;
+}
+
+.about-cards .card:nth-child(3) {
+  transition-delay: 0.4s;
+}
+
+.timeline-grid .timeline-item:nth-child(1) {
+  transition-delay: 0.1s;
+}
+
+.timeline-grid .timeline-item:nth-child(2) {
+  transition-delay: 0.25s;
+}
+
+.timeline-grid .timeline-item:nth-child(3) {
+  transition-delay: 0.4s;
+}
 
     /* Mobile */
 
@@ -588,7 +826,11 @@
   <div class="hero-content">
       <p class="eyebrow">Malaysian Actuarial Student Association Presents</p>
 
-      <h1>R-EMERGE</h1>
+      <img
+  src="logo.webp"
+  alt="R-Emerge official logo"
+  class="hero-logo"
+>
 
       <h2>MASA HACKATHON 2027</h2>
 
