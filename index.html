@@ -727,6 +727,10 @@ section::after {
   isolation: isolate;
   overflow: hidden;
   text-align: center;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 
   background:
     radial-gradient(
@@ -746,6 +750,12 @@ section::after {
       #66387e 75%,
       #1b0b21 100%
     ) !important;
+}
+    .join p {
+  text-align: center;
+  max-width: 650px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 /* Warm glowing atmosphere */
@@ -1014,35 +1024,28 @@ body {
     0 5px 20px rgba(149,115,146,0.35),
     0 0 45px rgba(254,102,35,0.18);
 
-  animation: titleDropFloat 6s ease-in-out infinite;
+  animation: titleFadeFloat 6s ease-in-out infinite;
   will-change: transform;
 }
 
-@keyframes titleDropFloat {
+@keyframes titleFadeFloat {
   0% {
     opacity: 0;
-    transform: translateY(-65px) scale(0.94);
+    transform: translateY(25px);
   }
 
-  12% {
+  15% {
     opacity: 1;
-    transform: translateY(8px) scale(1.02);
+    transform: translateY(0);
   }
 
-  20% {
-    transform: translateY(-5px) scale(1);
+  50% {
+    transform: translateY(-5px);
   }
 
-  30% {
-    transform: translateY(0) scale(1);
-  }
-
-  45% {
-    transform: translateY(-8px) scale(1);
-  }
-
-  60%, 100% {
-    transform: translateY(0) scale(1);
+  100% {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
