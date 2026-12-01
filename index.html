@@ -1099,6 +1099,107 @@
       }
     }
 
+/* =========================
+   REWARDS SECTION
+========================= */
+
+.rewards {
+  background:
+    radial-gradient(
+      ellipse at 85% 20%,
+      rgba(254,102,35,0.15),
+      transparent 40%
+    ),
+    linear-gradient(
+      135deg,
+      #1b0b21,
+      #000000 65%,
+      #3e124d
+    );
+
+  text-align: center;
+}
+
+.rewards .section-description {
+  margin: auto;
+}
+
+.rewards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  margin-top: 60px;
+}
+
+.reward-card {
+  padding: 40px 25px;
+  border: 1px solid rgba(149,115,146,0.4);
+  border-radius: 18px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(102,56,126,0.4),
+    rgba(0,0,0,0.75)
+  );
+
+  transition: 0.4s ease;
+}
+
+.reward-card:hover {
+  transform: translateY(-10px);
+  border-color: #fe6623;
+
+  box-shadow:
+    0 15px 40px rgba(254,102,35,0.15);
+}
+
+.reward-icon {
+  display: inline-block;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 48px;
+  font-weight: 700;
+  color: #fe6623;
+  margin-bottom: 20px;
+}
+
+.reward-card h3 {
+  color: #ffffff;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+.reward-card p {
+  color: #c5b5c8;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.reward-status {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 8px 14px;
+  border: 1px solid rgba(254,102,35,0.5);
+  border-radius: 30px;
+  color: #e68a48;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.rewards-footer {
+  color: #e68a48;
+  font-size: 14px;
+  letter-spacing: 1px;
+  margin-top: 50px;
+}
+
+/* Rewards mobile layout */
+
+@media (max-width: 768px) {
+  .rewards-grid {
+    grid-template-columns: 1fr;
+  }
+}
   </style>
 </head>
 
@@ -1117,6 +1218,7 @@
   <a href="#previous">Highlights</a>
   <a href="#theme">Theme</a>
   <a href="#timeline">Timeline</a>
+  <a href="#rewards">Rewards</a>
   <a href="#join" class="nav-button">Join Us</a>
 </div>
   </nav>
@@ -1317,13 +1419,62 @@
 
   </section>
 
+  
+  <!-- REWARDS SECTION -->
+
+  <section class="rewards" id="rewards">
+
+    <div class="reveal">
+
+      <p class="section-label">05 / Rewards</p>
+
+      <h2 class="section-title">More Than Just a Win</h2>
+
+      <p class="section-description">
+        Compete, innovate and stand a chance to take home
+        exciting rewards. The best ideas deserve to be recognised.
+      </p>
+
+    </div>
+
+    <div class="rewards-grid">
+
+      <div class="reward-card reveal">
+        <span class="reward-icon">01</span>
+        <h3>Champion</h3>
+        <p>Prize details coming soon.</p>
+        <span class="reward-status">To Be Announced</span>
+      </div>
+
+      <div class="reward-card reveal">
+        <span class="reward-icon">02</span>
+        <h3>First Runner-Up</h3>
+        <p>Prize details coming soon.</p>
+        <span class="reward-status">To Be Announced</span>
+      </div>
+
+      <div class="reward-card reveal">
+        <span class="reward-icon">03</span>
+        <h3>Second Runner-Up</h3>
+        <p>Prize details coming soon.</p>
+        <span class="reward-status">To Be Announced</span>
+      </div>
+
+    </div>
+
+    <p class="rewards-footer">
+      Stay tuned for more exciting announcements!
+    </p>
+
+  </section>
+
   <!-- JOIN SECTION -->
 
   <section class="join" id="join">
 
     <div class="reveal">
 
-      <p class="section-label">05 / Be Part of It</p>
+      <p class="section-label">06/ Be Part of It</p>
 
       <h2 class="section-title">Ready to R-Emerge?</h2>
 
