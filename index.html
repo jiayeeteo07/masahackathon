@@ -8,99 +8,6 @@
 
   <style>
     @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-    
-/* Improved text contrast */
-
-body {
-  color: #ffffff;
-}
-
-.section-title,
-.card h3,
-.timeline-item h3 {
-  color: #ffffff;
-}
-
-.section-label {
-  color: #fe6623;
-  font-weight: 700;
-  letter-spacing: 4px;
-}
-
-.section-description,
-.card p,
-.timeline-item p,
-.hero-description {
-  color: #e3d9e7;
-}
-
-.logo {
-  color: #ffffff;
-}
-
-.logo span {
-  color: #fe6623;
-}
-
-.hero h2 {
-  color: #ffffff;
-}
-
-.eyebrow {
-  color: #e68a48;
-}
-
-/* Better card contrast */
-
-.card {
-  background: linear-gradient(
-    145deg,
-    #66387e,
-    #3e124d 65%,
-    #1b0b21
-  );
-  border-color: rgba(149,115,146,0.45);
-}
-
-.timeline-item {
-  background: linear-gradient(
-    120deg,
-    #3e124d,
-    #21102b
-  );
-  border-left: 3px solid #fe6623;
-}
-
-:root {
-  --bg: #000000;
-  --purple: #3e124d;
-  --purple-light: #66387e;
-  --mauve: #957392;
-  --orange: #fe6623;
-  --orange-light: #e68a48;
-  --light: #ffffff;
-  --white: #ffffff;
-  --muted: #c5b5c8;
-}
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--white);
-      font-family: 'DM Sans', sans-serif;
-      overflow-x: hidden;
-    }
-
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
 
     /* Navigation */
 
@@ -151,6 +58,29 @@ nav {
   background: #fe6623;
   color: #ffffff !important;
 }
+
+    
+/* Navigation brand */
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #ffffff;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.nav-brand img {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid rgba(254,102,35,0.4);
+}
+
 
     /* Hero */
 
@@ -801,13 +731,109 @@ section::after {
         padding: 75px 7%;
       }
     }
+
+    /* Improved text contrast */
+
+body {
+  color: #ffffff;
+}
+
+.section-title,
+.card h3,
+.timeline-item h3 {
+  color: #ffffff;
+}
+
+.section-label {
+  color: #fe6623;
+  font-weight: 700;
+  letter-spacing: 4px;
+}
+
+.section-description,
+.card p,
+.timeline-item p,
+.hero-description {
+  color: #e3d9e7;
+}
+
+.logo {
+  color: #ffffff;
+}
+
+.logo span {
+  color: #fe6623;
+}
+
+.hero h2 {
+  color: #ffffff;
+}
+
+.eyebrow {
+  color: #e68a48;
+}
+
+/* Better card contrast */
+
+.card {
+  background: linear-gradient(
+    145deg,
+    #66387e,
+    #3e124d 65%,
+    #1b0b21
+  );
+  border-color: rgba(149,115,146,0.45);
+}
+
+.timeline-item {
+  background: linear-gradient(
+    120deg,
+    #3e124d,
+    #21102b
+  );
+  border-left: 3px solid #fe6623;
+}
+
+:root {
+  --bg: #000000;
+  --purple: #3e124d;
+  --purple-light: #66387e;
+  --mauve: #957392;
+  --orange: #fe6623;
+  --orange-light: #e68a48;
+  --light: #ffffff;
+  --white: #ffffff;
+  --muted: #c5b5c8;
+}
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
   </style>
 </head>
 
 <body>
 
   <nav>
-    <div class="logo">MASA <span>HACKATHON 2027</span></div>
+    <div class="logo nav-brand">
+  <img src="logo.webp" alt="R-Emerge logo">
+  <span>MASA HACKATHON 2027</span>
+</div>
 
     <div class="nav-links">
       <a href="#about">About</a>
@@ -823,27 +849,34 @@ section::after {
   <div class="floating-shape shape-two"></div>
   <div class="floating-shape shape-three"></div>
 
-  <div class="hero-content">
-      <p class="eyebrow">Malaysian Actuarial Student Association Presents</p>
+  
+<div class="hero-content">
 
-      <img
-  src="logo.webp"
-  alt="R-Emerge official logo"
-  class="hero-logo"
->
+  <p class="eyebrow">
+    Malaysian Actuarial Student Association Presents
+  </p>
 
-      <h2>MASA HACKATHON 2027</h2>
+  <h1>R-EMERGE</h1>
 
-      <p class="hero-description">
-        Think beyond boundaries. Challenge possibilities.
-        Be part of a new wave of innovation.
-      </p>
+  <h2>MASA HACKATHON 2027</h2>
 
-      <div class="hero-buttons">
-        <a href="#about" class="button primary">Discover More</a>
-        <a href="#join" class="button secondary">Get Involved</a>
-      </div>
-    </div>
+  <p class="hero-description">
+    Think beyond boundaries. Challenge possibilities.
+    Be part of a new wave of innovation.
+  </p>
+
+  <div class="hero-buttons">
+    <a href="#about" class="button primary">
+      Discover More
+    </a>
+
+    <a href="#join" class="button secondary">
+      Get Involved
+    </a>
+  </div>
+
+</div>
+
   </header>
 
   <section class="about" id="about">
