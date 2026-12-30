@@ -56,16 +56,19 @@
 
       padding: 22px 8%;
 
-      background: linear-gradient(
-        105deg,
-        rgba(0,0,0,0.97),
-        rgba(62,18,77,0.96) 65%,
-        rgba(102,56,126,0.94)
-      );
+      background:
+        radial-gradient(ellipse at 92% 0%, rgba(254,102,35,0.24), transparent 38%),
+        linear-gradient(
+          105deg,
+          rgba(0,0,0,0.98) 0%,
+          rgba(62,18,77,0.96) 58%,
+          rgba(102,56,126,0.92) 82%,
+          rgba(119,48,30,0.82) 100%
+        );
 
       backdrop-filter: blur(18px);
-      border-bottom: 1px solid rgba(254,102,35,0.35);
-      box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+      border-bottom: 1px solid rgba(254,102,35,0.58);
+      box-shadow: 0 5px 25px rgba(0,0,0,0.2), 0 1px 18px rgba(254,102,35,0.10);
     }
 
     .nav-brand {
@@ -105,8 +108,10 @@
 
     .nav-button {
       border: 1px solid var(--orange);
+      background: rgba(254,102,35,0.12);
       padding: 10px 18px;
       border-radius: 30px;
+      box-shadow: 0 0 18px rgba(254,102,35,0.10);
       transition: 0.3s ease;
     }
 
