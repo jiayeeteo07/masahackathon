@@ -121,190 +121,180 @@
 
     .hero {
       min-height: 100vh;
-      padding: 150px 20px 100px;
-
+      padding: 150px 8% 110px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
-
       text-align: center;
       position: relative;
+      isolation: isolate;
       overflow: hidden;
-
       background:
-        radial-gradient(
-          ellipse at 15% 80%,
-          rgba(254,102,35,0.22),
-          transparent 38%
-        ),
-        radial-gradient(
-          ellipse at 85% 15%,
-          rgba(102,56,126,0.35),
-          transparent 42%
-        ),
-        radial-gradient(
-          ellipse at 50% 50%,
-          rgba(62,18,77,0.65),
-          transparent 75%
-        ),
-        linear-gradient(
-          135deg,
-          #000000 0%,
-          #1b0b20 45%,
-          #3e124d 100%
-        );
+        radial-gradient(ellipse at 18% 78%, rgba(254,102,35,0.20), transparent 38%),
+        radial-gradient(ellipse at 82% 18%, rgba(102,56,126,0.24), transparent 40%),
+        linear-gradient(135deg, #050505 0%, #120b14 52%, #24102b 100%);
     }
-
-    /* Orange glowing atmosphere */
 
     .hero::before {
       content: "";
       position: absolute;
-
-      width: 550px;
-      height: 550px;
-
-      top: 20%;
-      left: -180px;
-
-      border: 1px solid rgba(180,145,255,0.18);
+      z-index: -1;
+      width: min(72vw, 760px);
+      aspect-ratio: 1;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      border: 1px solid rgba(255,255,255,0.08);
       border-radius: 50%;
-
-      background: radial-gradient(
-        circle,
-        rgba(254,102,35,0.22),
-        rgba(230,138,72,0.08) 40%,
-        transparent 70%
-      );
-
-      box-shadow:
-        0 0 80px rgba(157,123,255,0.12),
-        inset 0 0 80px rgba(157,123,255,0.08);
-
-      filter: blur(15px);
-      animation: pulse 5s infinite alternate;
+      box-shadow: 0 0 0 70px rgba(255,255,255,0.015), 0 0 0 140px rgba(254,102,35,0.018);
       pointer-events: none;
     }
-
-    /* Large decorative circle */
 
     .hero::after {
       content: "";
       position: absolute;
-
-      width: 700px;
-      height: 700px;
-
-      top: 50%;
-      left: 50%;
-
-      transform: translate(-50%, -50%);
-
-      border: 1px solid rgba(180,145,255,0.1);
+      z-index: -1;
+      width: 420px;
+      height: 420px;
+      right: -170px;
+      bottom: -210px;
       border-radius: 50%;
-
+      background: rgba(254,102,35,0.16);
+      filter: blur(90px);
       pointer-events: none;
     }
-
-    @keyframes pulse {
-      from {
-        opacity: 0.5;
-      }
-
-      to {
-        opacity: 1;
-      }
-    }
-
-    /* Hero content */
 
     .hero-content {
       position: relative;
       z-index: 3;
+      width: min(100%, 980px);
     }
 
     .eyebrow {
-      color: var(--orange-light);
-      font-size: 12px;
-      letter-spacing: 4px;
-      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: #f3b08d;
+      font-size: 11px;
+      letter-spacing: 3px;
+      font-weight: 700;
       text-transform: uppercase;
+      margin-bottom: 28px;
     }
 
-    
-.hero h1 {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(55px, 10vw, 120px);
-  font-weight: 800;
-  letter-spacing: 5px;
-  color: #ffffff;
-
-  text-shadow:
-    0 0 5px #ffffff,
-    0 0 15px #957392,
-    0 0 30px #66387e,
-    0 0 50px #66387e,
-    0 0 80px rgba(254,102,35,0.65);
-
-  animation: titleFadeFloat 4s ease-in-out infinite;
-}
-
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-
-      filter: drop-shadow(
-        0 0 25px rgba(254,102,35,0.2)
-      );
-
-      animation: titleFadeFloat 6s ease-in-out infinite;
+    .eyebrow::before,
+    .eyebrow::after {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: var(--orange);
+      opacity: 0.85;
     }
 
-    @keyframes titleFadeFloat {
-      0% {
-        opacity: 0;
-        transform: translateY(25px);
-      }
+    .hero-title-lockup {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: clamp(14px, 2.4vw, 28px);
+      margin: 0 auto 14px;
+    }
 
-      15% {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    .hero-mark {
+      width: clamp(48px, 7vw, 76px);
+      height: clamp(48px, 7vw, 76px);
+      object-fit: cover;
+      border-radius: 16px;
+      border: 1px solid rgba(254,102,35,0.55);
+      box-shadow: 0 0 35px rgba(254,102,35,0.16);
+      flex: 0 0 auto;
+    }
 
-      50% {
-        transform: translateY(-5px);
-      }
-
-      100% {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(48px, 9.5vw, 112px);
+      line-height: 0.98;
+      font-weight: 700;
+      letter-spacing: clamp(-4px, -0.35vw, -1px);
+      color: #ffffff;
+      text-shadow: 0 8px 40px rgba(254,102,35,0.12);
     }
 
     .hero h2 {
-      color: var(--white);
-      font-size: 19px;
-      letter-spacing: 6px;
-      font-weight: 500;
-      margin-bottom: 20px;
+      color: #f5edf7;
+      font-size: clamp(13px, 1.7vw, 18px);
+      letter-spacing: clamp(3px, 0.65vw, 7px);
+      font-weight: 600;
+      margin: 22px 0 18px;
     }
 
     .hero-description {
-      max-width: 550px;
+      max-width: 570px;
       margin: auto;
-      color: #e3d9e7;
-      line-height: 1.8;
+      color: #d8cfdc;
+      line-height: 1.9;
       font-size: 15px;
     }
 
     .hero-buttons {
-      margin-top: 35px;
-
+      margin-top: 36px;
       display: flex;
       gap: 15px;
       justify-content: center;
       flex-wrap: wrap;
+    }
+
+    /* Subtle floating glass fragments */
+    .floating-shape {
+      position: absolute;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(135deg, rgba(255,255,255,0.22), rgba(149,115,146,0.12) 42%, rgba(254,102,35,0.18));
+      border: 1px solid rgba(255,255,255,0.28);
+      backdrop-filter: blur(5px);
+      box-shadow: inset 1px 1px 14px rgba(255,255,255,0.16), 0 18px 45px rgba(0,0,0,0.28);
+      clip-path: polygon(12% 0%, 78% 8%, 100% 42%, 78% 100%, 22% 84%, 0% 35%);
+    }
+
+    .shape-one {
+      width: 135px;
+      height: 180px;
+      top: 22%;
+      left: 10%;
+      animation: glassFloatOne 10s ease-in-out infinite;
+    }
+
+    .shape-two {
+      width: 105px;
+      height: 145px;
+      bottom: 16%;
+      right: 12%;
+      clip-path: polygon(25% 0%, 100% 20%, 85% 75%, 45% 100%, 0% 60%);
+      animation: glassFloatTwo 12s ease-in-out infinite;
+    }
+
+    .shape-three {
+      width: 65px;
+      height: 95px;
+      top: 17%;
+      right: 23%;
+      clip-path: polygon(0% 20%, 65% 0%, 100% 55%, 55% 100%, 15% 75%);
+      animation: glassFloatThree 9s ease-in-out infinite;
+    }
+
+    @keyframes glassFloatOne {
+      0%, 100% { transform: translateY(0) rotate(28deg); }
+      50% { transform: translateY(-18px) rotate(35deg); }
+    }
+
+    @keyframes glassFloatTwo {
+      0%, 100% { transform: translateY(0) rotate(-25deg); }
+      50% { transform: translateY(16px) rotate(-15deg); }
+    }
+
+    @keyframes glassFloatThree {
+      0%, 100% { transform: translateY(0) rotate(35deg); }
+      50% { transform: translateY(-13px) rotate(44deg); }
     }
 
     /* =========================
@@ -1036,6 +1026,16 @@
         padding: 140px 15px 90px;
       }
 
+      .hero-title-lockup {
+        gap: 10px;
+      }
+
+      .hero-mark {
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+      }
+
       .hero h1 {
         letter-spacing: -2px;
       }
@@ -1047,14 +1047,14 @@
 
       .shape-one {
         left: -25px;
-        width: 75px;
-        height: 120px;
+        width: 65px;
+        height: 100px;
       }
 
       .shape-two {
         right: -15px;
-        width: 65px;
-        height: 100px;
+        width: 55px;
+        height: 82px;
       }
 
       .shape-three {
@@ -1241,7 +1241,10 @@
         Malaysian Actuarial Student Association Presents
       </p>
 
-      <h1>R-EMERGE</h1>
+      <div class="hero-title-lockup">
+        <img class="hero-mark" src="logo.webp" alt="MASA Hackathon logo">
+        <h1>R-EMERGE</h1>
+      </div>
 
       <h2>MASA HACKATHON 2027</h2>
 
