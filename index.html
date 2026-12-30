@@ -192,22 +192,8 @@
       opacity: 0.85;
     }
 
-    .hero-title-lockup {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: clamp(14px, 2.4vw, 28px);
+    .hero h1 {
       margin: 0 auto 14px;
-    }
-
-    .hero-mark {
-      width: clamp(48px, 7vw, 76px);
-      height: clamp(48px, 7vw, 76px);
-      object-fit: cover;
-      border-radius: 16px;
-      border: 1px solid rgba(254,102,35,0.55);
-      box-shadow: 0 0 35px rgba(254,102,35,0.16);
-      flex: 0 0 auto;
     }
 
     .hero h1 {
@@ -217,7 +203,34 @@
       font-weight: 700;
       letter-spacing: clamp(-4px, -0.35vw, -1px);
       color: #ffffff;
-      text-shadow: 0 8px 40px rgba(254,102,35,0.12);
+      text-shadow:
+        0 0 5px #ffffff,
+        0 0 15px #957392,
+        0 0 30px #66387e,
+        0 0 50px #66387e,
+        0 0 80px rgba(254,102,35,0.65);
+      animation: titleFadeFloat 4s ease-in-out infinite;
+    }
+
+    @keyframes titleFadeFloat {
+      0% {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+
+      15% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-5px);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .hero h2 {
@@ -1026,16 +1039,6 @@
         padding: 140px 15px 90px;
       }
 
-      .hero-title-lockup {
-        gap: 10px;
-      }
-
-      .hero-mark {
-        width: 42px;
-        height: 42px;
-        border-radius: 10px;
-      }
-
       .hero h1 {
         letter-spacing: -2px;
       }
@@ -1241,10 +1244,7 @@
         Malaysian Actuarial Student Association Presents
       </p>
 
-      <div class="hero-title-lockup">
-        <img class="hero-mark" src="logo.webp" alt="MASA Hackathon logo">
-        <h1>R-EMERGE</h1>
-      </div>
+      <h1>R-EMERGE</h1>
 
       <h2>MASA HACKATHON 2027</h2>
 
